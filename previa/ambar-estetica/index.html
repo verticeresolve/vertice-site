@@ -58,6 +58,9 @@ a{color:inherit}
 .descritor{margin-top:20px;font:500 11.5px/1 var(--sans);letter-spacing:.42em;text-transform:uppercase;color:var(--cacau);padding-left:.42em}
 .marca .pe{display:flex;justify-content:space-between;align-items:end;font:400 12.5px/1.4 var(--sans);color:var(--suave)}
 .marca .pe span:last-child{text-align:right}
+.aviso{font:400 12.5px/1.5 var(--sans);color:var(--suave);border-top:1px solid var(--linha);padding-top:12px;margin-bottom:16px;text-wrap:pretty}
+.aviso b{font:italic 500 13.5px/1 var(--serif);font-variation-settings:'SOFT' 100;color:var(--cacau)}
+.fundo-aviso{display:flex;flex-direction:column}
 .seta{display:inline-block;width:1px;height:26px;background:var(--suave);margin:0 auto 4px;vertical-align:bottom;transform-origin:top}
 
 /* variações da marca */
@@ -160,7 +163,7 @@ a{color:inherit}
 
 footer{background:var(--papel);border-top:1px solid var(--linha);padding:22px var(--m) 30px;text-align:center}
 footer .vv{display:inline-flex;align-items:center;gap:7px;font:600 12.5px/1 var(--sans);color:var(--cacau);letter-spacing:.01em}
-footer p{margin-top:8px;font-size:11.5px;line-height:1.5;color:#9A8B80}
+footer p{margin:8px auto 0;max-width:34em;font-size:11.5px;line-height:1.5;color:#9A8B80;text-wrap:pretty}
 
 /* ---------- movimento ---------- */
 .surge{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
@@ -174,7 +177,7 @@ footer p{margin-top:8px;font-size:11.5px;line-height:1.5;color:#9A8B80}
 .marca .selo .gota{transform-box:fill-box;transform-origin:50% 60%;animation:cresce .9s .9s cubic-bezier(.2,.8,.2,1) both}
 .nome .l{display:inline-block;animation:sobe .9s cubic-bezier(.2,.8,.2,1) both}
 .nome .acento svg{animation:aparece .6s 1.5s both}
-.descritor,.marca .pe,.marca .topo{animation:aparece 1s 1.4s both}
+.descritor,.marca .fundo-aviso,.marca .topo{animation:aparece 1s 1.4s both}
 .seta{animation:desce 1.8s 2s ease-in-out infinite alternate both}
 @media (prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important}
@@ -212,7 +215,8 @@ footer p{margin-top:8px;font-size:11.5px;line-height:1.5;color:#9A8B80}
   <div class="nome" aria-label="âmbar"><span class="l acento" style="animation-delay:.55s">a<svg viewBox="0 0 40 16" aria-hidden="true"><path d="M3 14 20 3l17 11" fill="none" stroke="#C06A2B" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="l" style="animation-delay:.62s">m</span><span class="l" style="animation-delay:.69s">b</span><span class="l" style="animation-delay:.76s">a</span><span class="l" style="animation-delay:.83s">r</span></div>
   <div class="descritor">Estética · pele e corpo</div>
  </div>
- <div class="pe"><span><i class="seta"></i><br>Role para ver o site</span><span>Uma ideia da Vértice<br>para clínicas de estética</span></div>
+ <div class="fundo-aviso"><p class="aviso"><b>Projeto conceito.</b> Criado pela Vértice para mostrar o nosso trabalho. Estilo, cores e todos os elementos da marca são ajustados com você no briefing.</p>
+ <div class="pe"><span><i class="seta"></i><br>Role para ver o site</span><span>Uma ideia da Vértice<br>para clínicas de estética</span></div></div>
 </header>
 
 <section class="variacoes" aria-label="Variações da marca">
@@ -337,7 +341,7 @@ footer p{margin-top:8px;font-size:11.5px;line-height:1.5;color:#9A8B80}
 
 <footer>
  <span class="vv"><svg viewBox="0 0 32 32" width="16" height="16"><path d="M6.5 8.5 16 24.5l9.5-16" fill="none" stroke="#2A1D16" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Prévia feita pela Vértice</span>
- <p>Empresa, textos e depoimento de exemplo. Fotos de banco livre (Unsplash).</p>
+ <p>Projeto conceito, feito para mostrar o nosso trabalho. Estilo, cores e todos os elementos da marca são ajustados com você no briefing.<br>Textos e depoimento de exemplo. Fotos de banco livre (Unsplash).</p>
 </footer>
 
 <script>

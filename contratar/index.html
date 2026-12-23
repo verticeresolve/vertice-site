@@ -12,6 +12,7 @@
 <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/intertight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles.css?v=61">
+<style>.cod-lin{display:flex;gap:10px;margin-top:10px}.cod-lin input{flex:1;min-width:0;text-transform:uppercase}.cod-lin .btn{flex:none;padding-inline:22px}.cod-res{margin:10px 0 0;font-size:16px;line-height:1.45}.cod-res:empty{display:none}.cod-res.sim{color:#2E6A06;font-weight:600}.cod-res.nao{color:#a11}</style>
 </head>
 <body class="pg-agendar pg-contratar">
 <a class="skip" href="#form-contratar">Pular para o formulário</a>
@@ -66,6 +67,12 @@
           <p class="ag-erro" id="e-pacote" hidden>Na Empresa do Zero, marque também a&nbsp;Secretária&nbsp;IA ou&nbsp;o&nbsp;Vendedor&nbsp;IA.</p>
         </fieldset>
 
+        <div class="ag-campo" id="bloco-codigo" hidden>
+          <label class="ag-q" for="f-codigo">Tem um&nbsp;código de&nbsp;indicação? <span class="ag-dica">Opcional.</span></label>
+          <div class="cod-lin"><input id="f-codigo" name="codigo_indicacao" type="text" maxlength="14" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Ex.: MARINA7042" aria-describedby="cod-res"><button type="button" class="btn btn-contorno" id="bt-codigo">Aplicar</button></div>
+          <p class="cod-res" id="cod-res" role="status"></p>
+        </div>
+
         <!-- só para pagamento único; o cliente só paga quando aprovar (NUCLEO §7, 18/12). Opcional. Mensalidade nunca parcela. -->
         <fieldset class="ag-campo" id="bloco-pagamento" hidden>
           <legend class="ag-q">Como prefere pagar quando aprovar? <span class="ag-dica">Opcional. Pode decidir&nbsp;depois.</span></legend>
@@ -104,6 +111,8 @@
             </div>
             <input id="f-cnpj" name="cnpj" type="text" inputmode="numeric" maxlength="18" placeholder="00.000.000/0000-00" aria-describedby="e-cnpj doc-info">
             <p class="ag-erro" id="e-cnpj" hidden>Confira o&nbsp;número.</p>
+            <p class="ag-dica" id="cod-doc" hidden>Com código de&nbsp;indicação, o&nbsp;CNPJ ou&nbsp;o&nbsp;CPF é&nbsp;obrigatório.</p>
+            <p class="cod-res nao" id="cod-bloq" role="alert" hidden>O&nbsp;código foi retirado: ele é&nbsp;seu ou&nbsp;da&nbsp;sua empresa. Você pode continuar sem o&nbsp;desconto.</p>
             <p class="ag-dica ct-doc-info" id="doc-info" aria-live="polite" hidden></p>
           </div>
         </div>
@@ -392,7 +401,7 @@
         </div>
 
         <div class="ag-campo ct-termos">
-          <label class="ct-check" for="f-aceite"><input id="f-aceite" name="aceite" type="checkbox" value="sim" required><span>Li e&nbsp;concordo com os&nbsp;<a href="../termos/v4-2026-12-23/" target="_blank" rel="noopener">Termos de&nbsp;Contratação</a>.</span></label>
+          <label class="ct-check" for="f-aceite"><input id="f-aceite" name="aceite" type="checkbox" value="sim" required><span>Li e&nbsp;concordo com os&nbsp;<a href="../termos/v5-2026-12-23/" target="_blank" rel="noopener">Termos de&nbsp;Contratação</a>.</span></label>
           <p class="ct-sem-garantia letra-miuda">Nenhum produto da&nbsp;Vértice garante vendas, número de&nbsp;clientes, faturamento ou&nbsp;posição no&nbsp;Google.</p>
           <p class="ag-erro" id="e-aceite" hidden>Para enviar, marque que leu e&nbsp;concorda com os&nbsp;Termos.</p>
         </div>
@@ -432,7 +441,7 @@
   var WEBHOOK = 'https://diurnaltapir-n8n.cloudfy.live/webhook/vertice-contratar';
   /* true só na demo escondida (demo-pos.py): mostra a tela de recebido sem enviar nada */
   var PREVIA = false;
-  var TERMO_VERSAO = 'v4-2026-12-23';
+  var TERMO_VERSAO = 'v5-2026-12-23';
   var WA = 'https://wa.me/5527996304297';
   var MB = 1048576, MAX_MB = 10, MAX_TOTAL_MB = 15, MAX_AUDIO_S = 300, REDUZ_ACIMA = 1.5 * MB;
   var TOTAL_ETAPAS = 6;
@@ -868,7 +877,7 @@
     if (n === 2) {
       var seg = valor('segmento'), fone = digitos('whatsapp'), cnpj = digitos('cnpj');
       if (!valor('empresa')) e.push('empresa');
-      if (cnpj && !docValido()) e.push('cnpj');
+      if ((cnpj || codOk) && !docValido()) e.push('cnpj');
       if (!seg || (seg === 'Outro' && !valor('segmento_outro'))) e.push('segmento');
       if (!valor('nome')) e.push('nome');
       if (!valor('cidade')) e.push('cidade');
@@ -919,8 +928,10 @@
     }
   }
   function seguir() {
+    if (atual === 1 && codLimpo() && !codOk) { codAplica().then(function (ok) { if (ok) seguir(); else $('f-codigo').focus(); }); return; }
     var e = errosDa(atual);
     if (e.length) { mostraErros(e); return; }
+    if (atual === 2 && codOk) { btSeguir.disabled = true; codProprio().then(function (eu) { btSeguir.disabled = false; if (eu === 'mesmo' || eu === 'socio' || eu === 'ja_usou') { codBloqueia(eu); $('c-doc').scrollIntoView({ behavior: 'smooth', block: 'center' }); } else vai(3); }); return; }
     vai(atual + 1);
   }
   btSeguir.addEventListener('click', seguir);
@@ -1030,6 +1041,7 @@
     fd.append('ia_numero_dono', visivel('bloco-ia') ? digitos('ia_numero_dono') : '');
     fd.append('servicos', se('bloco-servicos', 'servicos'));
     fd.append('horario', se('bloco-horario', 'horario'));
+    fd.append('codigo_indicacao', codOk);
     fd.append('resumo', resumoTexto());
     fd.append('aceite', 'sim');
     fd.append('termo_versao', TERMO_VERSAO);
@@ -1070,6 +1082,67 @@
     ok.focus();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
+
+
+  /* CÓDIGO DE INDICAÇÃO. Quem decide é o servidor: a tela só mostra. No envio, o n8n confere tudo de novo e recalcula o desconto. */
+  var UNICO = { site: 1500, identidade_visual: 1500, me_acha_no_google: 1000, redes_sociais: 800, empresa_do_zero: 3500 }, IA = { secretaria_ia: 1500, vendedor_ia: 3000 };
+  var codOk = '', codN = 0, codTent = 0;
+  function codBase() { var p = produtos(), z = p.indexOf('empresa_do_zero') >= 0; return p.reduce(function (s, x) { return s + (UNICO[x] || (z ? 0 : IA[x] || 0)); }, 0); }
+  function reais(n) { return 'R$\u00a0' + String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, '.'); }
+  function codLimpo() { return valor('codigo_indicacao').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+  function codMsg(t, c) { $('cod-res').textContent = t; $('cod-res').className = 'cod-res ' + (c || ''); }
+  function codMostra() {
+    $('bloco-codigo').hidden = !produtos().length;
+    if (!codOk) return;
+    var b = codBase();
+    if (b < 1500) return codMsg('O código ' + codOk + ' é válido. O desconto vale para compras a partir de R$\u00a01.500, sem contar as mensalidades opcionais.');
+    var p = produtos(), soIA = p.every(function (x) { return IA[x]; });
+    codMsg('Código ' + codOk + ' aplicado: ' + reais(b * 0.1) + ' de desconto ' + (soIA ? 'na 1ª mensalidade.' : 'na primeira compra.'), 'sim');
+  }
+  function codPede(extra) {
+    var ctl = window.AbortController ? new AbortController() : null, tempo = ctl && setTimeout(function () { ctl.abort(); }, 12000);
+    return fetch('https://diurnaltapir-n8n.cloudfy.live/webhook/vrt-indicacao', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ acao: 'consulta' }, extra)), signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { if (!r.ok) throw new Error('fora'); return r.json(); })
+      .then(function (j) { clearTimeout(tempo); if (!j || j.motivo === 'fora_do_ar') throw new Error('fora'); return j; });
+  }
+  /* fora do ar não trava a venda: o código segue no pedido e o servidor confere no envio */
+  function codConsulta(c) { return codPede({ codigo: c }).then(function (j) { return j.valido === true ? 'sim' : j.motivo === 'limite' ? 'limite' : 'nao'; }).catch(function () { return 'fora'; }); }
+  function codAplica() {
+    var c = codLimpo(), n = ++codN; codOk = '';
+    if (!c) { codMsg(''); return Promise.resolve(true); }
+    if (!/^[A-Z]{2,8}\d{4}$/.test(c)) { codMsg('Este código não confere. Veja se digitou igual ao que recebeu.', 'nao'); return Promise.resolve(false); }
+    if (codTent >= 5) { codMsg('Foram muitas tentativas. Continue sem o código e fale com a gente no WhatsApp.', 'nao'); return Promise.resolve(false); }
+    codMsg('Conferindo o código...');
+    return codConsulta(c).then(function (v) {
+      if (n !== codN) return false;
+      if (v === 'limite') { codTent = 5; codMsg('Foram muitas tentativas. Continue sem o código e fale com a gente no WhatsApp.', 'nao'); return false; }
+      if (v === 'fora') { codOk = c; codDoc(); codMsg('Não consegui conferir agora. O código vai junto com o pedido e o desconto é confirmado por WhatsApp.'); return true; }
+      if (v !== 'sim') { codTent++; codMsg('Este código não existe ou não está ativo. Confira com quem te indicou.', 'nao'); return false; }
+      codOk = c; $('f-codigo').value = c; codMostra(); codDoc(); $('cod-bloq').hidden = true; return true;
+    });
+  }
+  $('bt-codigo').addEventListener('click', codAplica);
+  $('f-codigo').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); codAplica(); } });
+  $('f-codigo').addEventListener('input', function () { codOk = ''; codN++; codMsg(''); codDoc(); });
+  f.addEventListener('change', function (e) { if (e.target.name === 'produto') codMostra(); });
+  /* INDICAR A SI MESMO: com código, CPF ou CNPJ vira obrigatório e o servidor compara com o cadastro de quem indicou. A tela só recebe o motivo. */
+  function codProprio() {
+    return codPede({ codigo: codOk, doc: digitos('cnpj'), nome: valor('nome'), whatsapp: digitos('whatsapp') }).then(function (j) { return j.valido === true ? '' : j.motivo; }).catch(function () { return ''; });
+  }
+  function codDoc() {
+    $('doc-rot').parentNode.querySelector('.ct-opc').hidden = !!codOk; $('cod-doc').hidden = !codOk;
+  }
+  function codBloqueia(motivo) {
+    codOk = ''; codN++; $('f-codigo').value = ''; codDoc();
+    codMsg('Código retirado. Você pode continuar sem o desconto.', 'nao');
+    $('cod-bloq').textContent = motivo === 'ja_usou' ? 'Esta empresa já usou um código de indicação, e o desconto vale uma vez só. Você pode continuar sem ele.' : motivo === 'socio' ? 'Você é sócio desta empresa, então o seu próprio código de indicação não vale aqui. Você pode continuar sem o desconto.' : 'Este código de indicação é seu, então não vale para a sua própria compra. Você pode continuar sem o desconto.';
+    $('cod-bloq').hidden = false;
+  }
+  docEl.addEventListener('input', function () { $('cod-bloq').hidden = true; });
+  codMostra();
+  var refG = qs.get('ref') || '';
+  if (!refG) { try { var gd = JSON.parse(localStorage.getItem('vrt-ref') || 'null'); if (gd && Date.now() - gd.t < 7776e6) refG = gd.c; } catch (e) {} }
+  if (refG) { $('f-codigo').value = String(refG).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 14); codAplica(); }
 
   vai(1, false);
   mostraTotal();

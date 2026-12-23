@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agende uma conversa rápida | Vértice Resolve</title>
-<meta name="description" content="Conte um pouco da sua empresa e escolha o dia e o horário da conversa com a Vértice.">
+<title>Agende uma conversa rápida | Vértice</title>
+<meta name="description" content="Conte um pouco da sua empresa e marque a conversa com a Vértice, online ou presencial (na Grande Vitória).">
 <meta name="theme-color" content="#07090A">
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://verticeresolve.com.br/agendar/">
@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://diurnaltapir-n8n.cloudfy.live" crossorigin>
 <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/intertight-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../styles.css?v=60">
+<link rel="stylesheet" href="../styles.css?v=61">
 </head>
 <body class="pg-agendar">
 <a class="skip" href="#form-agendar">Pular para o formulário</a>
@@ -29,7 +29,7 @@
 <main class="s s-bege agendar">
   <div class="container">
     <h1 class="ag-h1">Agende uma <span class="kw">conversa&nbsp;rápida</span></h1>
-    <p class="lead ag-sub">Conte um&nbsp;pouco da&nbsp;sua empresa.<br>Na&nbsp;próxima tela, você escolhe o&nbsp;dia&nbsp;e&nbsp;o&nbsp;horário.</p>
+    <p class="lead ag-sub">Conte um&nbsp;pouco da&nbsp;sua empresa.<br>A&nbsp;conversa é&nbsp;online ou&nbsp;presencial (na&nbsp;Grande&nbsp;Vitória).</p>
 
     <form id="form-agendar" class="ag-form" novalidate>
       <div class="ag-campo">
@@ -78,7 +78,8 @@
           <label class="chip"><input type="checkbox" name="interesse" value="IA secretária no WhatsApp"><span>IA secretária no&nbsp;WhatsApp</span></label>
           <label class="chip"><input type="checkbox" name="interesse" value="IA vendedora"><span>IA vendedora</span></label>
           <label class="chip"><input type="checkbox" name="interesse" value="Me Acha no Google"><span>Me Acha no&nbsp;Google</span></label>
-          <label class="chip"><input type="checkbox" name="interesse" value="Empresa Completa"><span>Empresa Completa</span></label>
+          <label class="chip"><input type="checkbox" name="interesse" value="Redes sociais"><span>Redes sociais</span></label>
+          <label class="chip"><input type="checkbox" name="interesse" value="Empresa do Zero"><span>Empresa do&nbsp;Zero</span></label>
           <label class="chip"><input type="checkbox" name="interesse" value="Ainda não sei"><span>Ainda não&nbsp;sei</span></label>
         </div>
         <p class="ag-erro" id="e-interesse" hidden>Marque pelo menos uma&nbsp;opção.</p>
@@ -88,6 +89,37 @@
         <label class="ag-q" for="f-problema">Qual é&nbsp;o&nbsp;maior problema hoje? <span class="ag-dica">Opcional.</span></label>
         <input id="f-problema" name="problema" type="text" maxlength="200">
       </div>
+
+      <fieldset class="ag-campo" aria-describedby="e-formato_reuniao">
+        <legend class="ag-q">Como você prefere conversar?</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="formato_reuniao" value="online" required><span>Online (vídeo)</span></label>
+          <label class="chip"><input type="radio" name="formato_reuniao" value="presencial"><span>Presencial</span></label>
+        </div>
+        <p class="ag-erro" id="e-formato_reuniao" hidden>Escolha online ou&nbsp;presencial.</p>
+        <p class="ag-nota" id="nota-online" hidden>Na&nbsp;próxima tela, você escolhe o&nbsp;dia&nbsp;e&nbsp;o&nbsp;horário.</p>
+        <div class="ag-local" id="bloco-local" hidden>
+          <p class="ag-nota">A&nbsp;gente vai até a&nbsp;sua empresa, na&nbsp;Grande&nbsp;Vitória.</p>
+          <fieldset class="ag-campo" aria-describedby="e-cidade">
+            <legend class="ag-q">Em&nbsp;qual cidade?</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="cidade" value="Vitória"><span>Vitória</span></label>
+              <label class="chip"><input type="radio" name="cidade" value="Vila Velha"><span>Vila&nbsp;Velha</span></label>
+              <label class="chip"><input type="radio" name="cidade" value="Serra"><span>Serra</span></label>
+              <label class="chip"><input type="radio" name="cidade" value="Cariacica"><span>Cariacica</span></label>
+              <label class="chip"><input type="radio" name="cidade" value="Viana"><span>Viana</span></label>
+              <label class="chip"><input type="radio" name="cidade" value="Guarapari"><span>Guarapari</span></label>
+              <label class="chip"><input type="radio" name="cidade" value="Fundão"><span>Fundão</span></label>
+            </div>
+            <p class="ag-erro" id="e-cidade" hidden>Escolha a&nbsp;cidade.</p>
+          </fieldset>
+          <div class="ag-campo">
+            <label class="ag-q" for="f-bairro">Bairro</label>
+            <input id="f-bairro" name="bairro" type="text" maxlength="80" aria-describedby="e-bairro">
+            <p class="ag-erro" id="e-bairro" hidden>Escreva o&nbsp;bairro.</p>
+          </div>
+        </div>
+      </fieldset>
 
       <div class="ag-contato">
         <div class="ag-campo">
@@ -113,16 +145,24 @@
       </div>
 
       <div class="ag-enviar">
-        <button class="btn btn-dark ag-btn" type="submit">Escolher o&nbsp;horário <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="btn btn-dark ag-btn" type="submit"><span id="ag-btn-txt">Escolher o&nbsp;horário</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <p class="ag-lgpd letra-miuda">Usamos estes dados só para preparar a&nbsp;conversa e&nbsp;falar com&nbsp;você sobre&nbsp;ela. Veja a&nbsp;<a href="../politica-de-privacidade.html">Política de&nbsp;Privacidade</a>.</p>
       </div>
       <p class="ag-status" role="status" aria-live="polite"></p>
+      <p class="ag-falha" id="ag-falha" role="alert" tabindex="-1" hidden>O&nbsp;envio não&nbsp;funcionou. Tente de&nbsp;novo ou&nbsp;<a href="https://wa.me/5527996304297?text=Ol%C3%A1!%20Quero%20pedir%20uma%20reuni%C3%A3o%20presencial." target="_blank" rel="noopener">peça a&nbsp;reunião pelo&nbsp;WhatsApp</a>.</p>
     </form>
+
+    <div class="ct-ok" id="ag-ok" tabindex="-1" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h2>Recebemos o&nbsp;seu&nbsp;pedido.</h2>
+      <p id="ag-ok-txt">A&nbsp;nossa equipe vai combinar o&nbsp;dia e&nbsp;o&nbsp;horário com&nbsp;você pelo&nbsp;WhatsApp.</p>
+      <a class="btn btn-dark" href="../index.html">Voltar ao site</a>
+    </div>
   </div>
 </main>
 
 <footer class="footer" style="padding-bottom:28px">
-  <div class="container"><div class="copy" style="margin-top:0;padding-top:0;border:0"><span>© 2026 Vértice&nbsp;Resolve. Todos os&nbsp;direitos&nbsp;reservados.</span></div></div>
+  <div class="container"><div class="copy" style="margin-top:0;padding-top:0;border:0"><span>© 2026&nbsp;Vértice. Todos os&nbsp;direitos&nbsp;reservados.</span></div></div>
 </footer>
 
 <script>
@@ -135,18 +175,27 @@
   var status = f.querySelector('.ag-status');
   var outro = document.getElementById('bloco-outro');
   var campoOutro = document.getElementById('f-ramo-outro');
+  var blocoLocal = document.getElementById('bloco-local');
+  var notaOnline = document.getElementById('nota-online');
+  var btnTxt = document.getElementById('ag-btn-txt');
+  var falha = document.getElementById('ag-falha');
   var zap = document.getElementById('f-whatsapp');
   var qs = new URLSearchParams(location.search);
   var origem = (qs.get('origem') || qs.get('de') || 'site').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40) || 'site';
   /* códigos combinados com o webhook (VRT-7, projetos/vertice-atendimento/pre-briefing-webhook.md) */
   var COD = { 'Site': 'site', 'Identidade visual': 'identidade_visual', 'IA secretária no WhatsApp': 'ia_secretaria', 'IA vendedora': 'ia_vendedora',
-    'Me Acha no Google': 'me_acha_no_google', 'Empresa Completa': 'empresa_completa', 'Ainda não sei': 'nao_sei' };
+    'Me Acha no Google': 'me_acha_no_google', 'Redes sociais': 'redes_sociais', 'Empresa do Zero': 'empresa_do_zero', 'Ainda não sei': 'nao_sei' };
   var FUNC = { 'Só eu': '1', '2 a 5': '2-5', '6 a 20': '6-20', '21 a 50': '21-50', 'Mais de 50': '50+' };
 
   f.addEventListener('change', function (e) {
     if (e.target.name === 'ramo') {
       outro.hidden = e.target.value !== 'Outro';
       if (!outro.hidden) campoOutro.focus();
+    }
+    if (e.target.name === 'formato_reuniao') {
+      mostraFormato();
+      falha.hidden = true;
+      if (e.target.value === 'online') ['cidade', 'bairro'].forEach(function (n) { document.getElementById('e-' + n).hidden = true; });
     }
     if (e.target.name === 'interesse' && e.target.checked) {
       /* "Ainda não sei" não combina com as outras opções */
@@ -158,6 +207,15 @@
     limpaErro(e.target.name);
   });
   f.addEventListener('input', function (e) { limpaErro(e.target.name); });
+
+  /* presencial: cidade e bairro, sem a página do Google (Carlos, 23/12/2026); online: segue para a agenda */
+  function mostraFormato() {
+    var v = valor('formato_reuniao'), pres = v === 'presencial';
+    blocoLocal.hidden = !pres;
+    notaOnline.hidden = v !== 'online';
+    btnTxt.innerHTML = pres ? 'Pedir reunião&nbsp;presencial' : 'Escolher o&nbsp;horário';
+  }
+  window.addEventListener('pageshow', mostraFormato);  /* o navegador pode devolver o formulário já marcado */
 
   /* máscara leve do WhatsApp: (27) 99999-9999 */
   zap.addEventListener('input', function () {
@@ -195,6 +253,8 @@
       funcionarios: FUNC[valor('tamanho')] || '',
       interesses: marcados('interesse').map(function (v) { return COD[v]; }),
       problema: valor('problema'),
+      formato_reuniao: valor('formato_reuniao'),  /* online | presencial */
+      local_reuniao: valor('formato_reuniao') === 'presencial' ? valor('bairro') + ', ' + valor('cidade') : '',  /* "bairro, cidade" */
       nome: valor('nome'),
       email: valor('email'),
       whatsapp: zap.value.replace(/\D/g, ''),
@@ -206,6 +266,10 @@
     if (!ramo || (ramo === 'Outro' && !outroTxt)) erros.push('ramo');
     if (!dados.tamanho) erros.push('tamanho');
     if (!dados.interesses.length) erros.push('interesse');
+    if (!dados.formato_reuniao) erros.push('formato_reuniao');
+    var pres = dados.formato_reuniao === 'presencial';
+    if (pres && !valor('cidade')) erros.push('cidade');
+    if (pres && !valor('bairro')) erros.push('bairro');
     if (!dados.nome) erros.push('nome');
     if (dados.whatsapp.length < 10 || dados.whatsapp.length > 11) erros.push('whatsapp');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(dados.email)) erros.push('email');
@@ -213,12 +277,13 @@
     if (erros.length) {
       var alvo = document.getElementById('e-' + erros[0]).closest('.ag-campo');
       alvo.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      var foco = alvo.querySelector('input:not([type="radio"]):not([type="checkbox"])') || alvo.querySelector('input');
+      var foco = /^(formato_reuniao|cidade)$/.test(erros[0]) ? alvo.querySelector('input') : alvo.querySelector('input:not([type="radio"]):not([type="checkbox"])') || alvo.querySelector('input');
       if (foco) foco.focus({ preventScroll: true });
       status.textContent = 'Falta preencher ' + (erros.length === 1 ? '1 campo.' : erros.length + ' campos.');
       return;
     }
     btn.disabled = true;
+    if (pres) { pedePresencial(dados); return; }
     status.textContent = 'Abrindo a agenda...';
     var foi = false;
     var vai = function (link) { if (foi) return; foi = true; location.href = /^https:\/\/calendar\.google\.com\//.test(link || '') ? link : AGENDA; };
@@ -236,6 +301,39 @@
     }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
       .then(function (j) { clearTimeout(t); vai(j && j.ok ? j.agendar : ''); });
   });
+
+  /* só confirma quando o VRT-7 responde ok com proximo = "equipe" (mostra a mensagem dele); qualquer outra coisa oferece o WhatsApp */
+  function pedePresencial(dados) {
+    falha.hidden = true;
+    status.textContent = 'Enviando o pedido...';
+    var acabou = false;
+    var fim = function (deu, msg) {
+      if (acabou) return;
+      acabou = true;
+      clearTimeout(t);
+      status.textContent = '';
+      if (!deu) { btn.disabled = false; falha.hidden = false; falha.focus(); return; }
+      f.hidden = true;
+      document.querySelector('.ag-sub').hidden = true;
+      var ok = document.getElementById('ag-ok');
+      /* a 1ª frase da mensagem já é o título; espaço preso evita palavra sozinha na linha */
+      msg = String(msg || '').replace(/^\s*Recebemos o seu pedido\.\s*/, '').trim();
+      if (msg) document.getElementById('ag-ok-txt').textContent = msg.replace(/(^|\s)([aeo]) /gi, '$1$2\u00a0').replace(/ (\S+)$/, '\u00a0$1');
+      ok.hidden = false;
+      window.scrollTo(0, 0);
+      ok.focus({ preventScroll: true });
+    };
+    var ctl = window.AbortController ? new AbortController() : null;
+    var t = setTimeout(function () { if (ctl) ctl.abort(); fim(false); }, 15000);
+    if (dados.site_url || !/^https:\/\//.test(WEBHOOK) || !window.fetch) { fim(false); return; }
+    fetch(WEBHOOK, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      body: JSON.stringify(dados),
+      signal: ctl ? ctl.signal : undefined
+    }).then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (j) { fim(!!(j && j.ok === true && j.proximo === 'equipe'), j && j.mensagem); }, function () { fim(false); });
+  }
 })();
 </script>
 </body>

@@ -45,6 +45,7 @@ s.textContent = ':root{' +
   '.vchat-dica.on{display:flex;animation:vchat-dica-in .35s ease-out both}' +
   '.vchat-dica button{all:unset;cursor:pointer;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#9AA59F;font-size:18px;line-height:1;flex:none}' +
   '.vchat-dica button:hover,.vchat-dica button:focus-visible{background:rgba(255,255,255,.14);color:#fff}' +
+  '.vchat-dica.no-rodape{display:none}' +
   '@keyframes vchat-dica-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}' +
   '@media (prefers-reduced-motion:reduce){.vchat-dica.on{animation:none}}';
 document.head.appendChild(s);
@@ -76,6 +77,9 @@ function ligar() {
   var CH = 'vchat-dica', fechado = false;
   try { fechado = sessionStorage.getItem(CH) === '1'; } catch (e) {}
   var d = document.createElement('div'); d.className = 'vchat-dica'; d.setAttribute('role', 'note');
+  /* no fim da página o balão sai da frente do rodapé (Carlos, 24/12) */
+  var rod = document.querySelector('footer');
+  if (rod && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { d.classList.toggle('no-rodape', es[es.length - 1].isIntersecting); }, { rootMargin: '0px 0px -80px 0px' }).observe(rod);
   d.innerHTML = '<span>Teste a nossa IA aqui</span><button type="button" aria-label="Fechar o recado">&times;</button>';
   document.body.appendChild(d);
   function aberto() { var w = document.querySelector('.chat-window'); return !!w && getComputedStyle(w).display !== 'none'; }

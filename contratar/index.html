@@ -1137,7 +1137,7 @@
   function codBloqueia(motivo) {
     codOk = ''; codN++; $('f-codigo').value = ''; codDoc();
     codMsg('Código retirado. Você pode continuar sem o desconto.', 'nao');
-    $('cod-bloq').textContent = motivo === 'ja_usou' ? 'Esta empresa já usou um código de indicação, e o desconto vale uma vez só. Você pode continuar sem ele.' : motivo === 'socio' ? 'Você é sócio desta empresa, então o seu próprio código de indicação não vale aqui. Você pode continuar sem o desconto.' : 'Este código de indicação é seu, então não vale para a sua própria compra. Você pode continuar sem o desconto.';
+    $('cod-bloq').textContent = motivo === 'ja_usou' ? 'O desconto do código vale só na primeira contratação, e esta empresa já contratou ou já usou um código. Você pode continuar sem ele.' : motivo === 'socio' ? 'Você é sócio desta empresa, então o seu próprio código de indicação não vale aqui. Você pode continuar sem o desconto.' : 'Este código de indicação é seu, então não vale para a sua própria compra. Você pode continuar sem o desconto.';
     $('cod-bloq').hidden = false;
   }
   docEl.addEventListener('input', function () { $('cod-bloq').hidden = true; });

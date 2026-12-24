@@ -14,6 +14,7 @@
 <link rel="preload" href="../fonts/intertight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles.css?v=65">
 <style>.cod-lin{display:flex;gap:10px;margin-top:10px}.cod-lin input{flex:1;min-width:0;text-transform:uppercase}.cod-lin .btn{flex:none;padding-inline:22px}.cod-res{margin:10px 0 0;font-size:16px;line-height:1.45}.cod-res:empty{display:none}.cod-res.sim{color:#2E6A06;font-weight:600}.cod-res.nao{color:#a11}</style>
+<style>.ct-parc{margin-top:16px}.ct-parc select{display:block;width:100%;max-width:260px;min-height:52px;margin-top:8px;padding:12px 16px;border:2px solid var(--line-c);border-radius:14px;background:var(--branco);color:var(--preto);font:500 16px/1.2 inherit;font-family:inherit}.ct-parc[hidden]{display:none}.ct-parc select:focus-visible{outline:3px solid var(--preto);outline-offset:2px}</style>
 </head>
 <body class="pg-agendar pg-contratar">
 <a class="skip" href="#form-contratar">Pular para o formulário</a>
@@ -74,13 +75,19 @@
           <p class="cod-res" id="cod-res" role="status"></p>
         </div>
 
-        <!-- só para pagamento único; o cliente só paga quando aprovar (NUCLEO §7, 18/12). Opcional. Mensalidade nunca parcela. -->
+        <!-- só para pagamento único; o cliente só paga quando aprovar (NUCLEO §7, 18/12). Obrigatório desde 24/12/2026: o link de pagamento sai só na forma escolhida. Vai ao VRT-9 como "pix" ou "cartao-1x" a "cartao-6x". Mensalidade nunca parcela. -->
         <fieldset class="ag-campo" id="bloco-pagamento" hidden>
-          <legend class="ag-q">Como prefere pagar quando aprovar? <span class="ag-dica">Opcional. Pode decidir&nbsp;depois.</span></legend>
+          <legend class="ag-q">Como você quer pagar quando aprovar? <span class="ag-dica">Nada é&nbsp;cobrado&nbsp;agora.</span></legend>
           <div class="prods prods-2">
             <label class="prod"><input type="radio" name="forma_pagamento" value="pix"><span><b>Pix</b><small>À&nbsp;vista, quando você&nbsp;aprovar.</small></span></label>
-            <label class="prod"><input type="radio" name="forma_pagamento" value="cartao"><span><b>Cartão em&nbsp;até 6x sem&nbsp;juros</b><small>Uma vez só, quando você&nbsp;aprovar.</small></span></label>
+            <label class="prod"><input type="radio" name="forma_pagamento" value="cartao"><span><b>Cartão, até&nbsp;6x sem&nbsp;juros</b><small>Uma vez só, quando você&nbsp;aprovar.</small></span></label>
           </div>
+          <div class="ct-parc" id="bloco-parcelas" hidden>
+            <label class="ag-q" for="f-parcelas">Em quantas vezes, sem&nbsp;juros?</label>
+            <select id="f-parcelas"><option value="1">1x</option><option value="2">2x sem juros</option><option value="3">3x sem juros</option><option value="4">4x sem juros</option><option value="5">5x sem juros</option><option value="6">6x sem juros</option></select>
+          </div>
+          <p class="ag-erro" id="e-forma_pagamento" hidden>Escolha Pix ou&nbsp;cartão.</p>
+          <p class="ag-dica">Quando você aprovar, mandamos o&nbsp;link só&nbsp;dessa forma. Se&nbsp;quiser trocar antes de&nbsp;pagar, é&nbsp;só&nbsp;avisar.</p>
           <p class="ct-nota ct-aprovar">A&nbsp;gente cria, você&nbsp;vê, pede ajustes e&nbsp;só&nbsp;paga quando aprovar. IA&nbsp;com&nbsp;15&nbsp;dias de&nbsp;teste&nbsp;grátis.</p>
         </fieldset>
 
@@ -104,15 +111,15 @@
           </div>
           <div class="ag-campo" id="c-doc">
             <div class="ct-cab">
-              <label class="ag-q" for="f-cnpj"><span id="doc-rot">CNPJ</span> <span class="ct-opc">(se&nbsp;tiver)</span></label>
+              <label class="ag-q" for="f-cnpj"><span id="doc-rot">CNPJ</span></label>
               <div class="chips ct-doc" role="radiogroup" aria-label="Tipo de documento">
                 <label class="chip"><input type="radio" name="doc_tipo" value="cnpj" checked><span>CNPJ</span></label>
                 <label class="chip"><input type="radio" name="doc_tipo" value="cpf"><span>CPF</span></label>
               </div>
             </div>
             <input id="f-cnpj" name="cnpj" type="text" inputmode="numeric" maxlength="18" placeholder="00.000.000/0000-00" aria-describedby="e-cnpj doc-info">
-            <p class="ag-erro" id="e-cnpj" hidden>Confira o&nbsp;número.</p>
-            <p class="ag-dica" id="cod-doc" hidden>Com código de&nbsp;indicação, o&nbsp;CNPJ ou&nbsp;o&nbsp;CPF é&nbsp;obrigatório.</p>
+            <p class="ag-erro" id="e-cnpj" hidden>Confira o&nbsp;número. Sem&nbsp;CNPJ, escolha&nbsp;CPF.</p>
+            <p class="ag-dica">Usamos para gerar a&nbsp;cobrança já&nbsp;com os&nbsp;seus dados. Não tem CNPJ? Escolha&nbsp;CPF.</p>
             <p class="cod-res nao" id="cod-bloq" role="alert" hidden>O&nbsp;código foi retirado: ele é&nbsp;seu ou&nbsp;da&nbsp;sua empresa. Você pode continuar sem o&nbsp;desconto.</p>
             <p class="ag-dica ct-doc-info" id="doc-info" aria-live="polite" hidden></p>
           </div>
@@ -483,6 +490,12 @@
     return frase ? 'em&nbsp;até ' + n : 'até ' + n;
   }
 
+  /* forma de pagamento: "pix" ou "cartao-3x"; vazio quando o pedido é só de IA */
+  function formaPagamento() {
+    if ($('bloco-pagamento').hidden) return '';
+    var x = valor('forma_pagamento');
+    return x === 'cartao' ? 'cartao-' + ($('f-parcelas').value || '1') + 'x' : x;
+  }
   /* tudo o que depende do produto: pagamento, mensalidades, blocos da etapa 4, prazo */
   function ajusta() {
     var completa = tem('empresa_do_zero');
@@ -522,6 +535,7 @@
     }
     if (t.name === 'produto') limpaErro('pacote');
     if (t.name === 'produto' || t.name === 'mensalidade') ajusta();
+    if (t.name === 'forma_pagamento') $('bloco-parcelas').hidden = t.value !== 'cartao';
     if (t.name === 'segmento') {
       $('bloco-outro').hidden = t.value !== 'Outro';
       if (!$('bloco-outro').hidden) $('f-segmento-outro').focus();
@@ -876,11 +890,12 @@
     if (n === 1) {
       if (!produtos().length) e.push('produto');
       else if (tem('empresa_do_zero') && !temIA()) e.push('pacote');
+      if (produtos().length && !$('bloco-pagamento').hidden && !valor('forma_pagamento')) e.push('forma_pagamento');
     }
     if (n === 2) {
-      var seg = valor('segmento'), fone = digitos('whatsapp'), cnpj = digitos('cnpj');
+      var seg = valor('segmento'), fone = digitos('whatsapp');
       if (!valor('empresa')) e.push('empresa');
-      if ((cnpj || codOk) && !docValido()) e.push('cnpj');
+      if (!docValido()) e.push('cnpj');
       if (!seg || (seg === 'Outro' && !valor('segmento_outro'))) e.push('segmento');
       if (!valor('nome')) e.push('nome');
       if (!valor('cidade')) e.push('cidade');
@@ -957,6 +972,7 @@
         if (el.checked) { var sp = el.parentNode.querySelector('b') || el.parentNode.querySelector('span'); out.push(sp.textContent.replace(/\s+/g, ' ').trim()); }
       } else if (el.value.trim()) out.push(el.value.trim());
     });
+    if (campo.id === 'bloco-pagamento' && valor('forma_pagamento') === 'cartao') out.push('Em ' + $('f-parcelas').value + 'x');
     if (campo.querySelector('#ct-audio') && audioBlob) out.push('Áudio gravado (' + fmt(audioSeg) + ')');
     return out.join(campo.querySelector('.chips') ? '' : '\n');
   }
@@ -1017,7 +1033,7 @@
     fd.append('produto', slug(outros[0] || ias[0]));
     fd.append('plano_ia', ias.length ? slug(ias[0]) : '');
     fd.append('produtos', prods.map(slug).join(','));
-    fd.append('forma_pagamento', $('bloco-pagamento').hidden ? '' : valor('forma_pagamento'));
+    fd.append('forma_pagamento', formaPagamento());
     fd.append('mensalidades', mensalidades().join(','));
     fd.append('empresa', valor('empresa'));
     fd.append('documento_tipo', docTipo());
@@ -1134,7 +1150,7 @@
     return codPede({ codigo: codOk, doc: digitos('cnpj'), nome: valor('nome'), whatsapp: digitos('whatsapp') }).then(function (j) { return j.valido === true ? '' : j.motivo; }).catch(function () { return ''; });
   }
   function codDoc() {
-    $('doc-rot').parentNode.querySelector('.ct-opc').hidden = !!codOk; $('cod-doc').hidden = !codOk;
+    /* o CPF ou CNPJ é obrigatório para todos desde 24/12/2026 (cobrança já preenchida) */
   }
   function codBloqueia(motivo) {
     codOk = ''; codN++; $('f-codigo').value = ''; codDoc();

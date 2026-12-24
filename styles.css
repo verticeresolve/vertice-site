@@ -80,6 +80,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .nav{display:none}
 .nav a{color:var(--muted-p);text-decoration:none;font-size:15px;font-weight:600;padding:8px 12px;border-radius:999px;transition:color .2s}
 .nav a:hover{color:var(--claro)}
+.nav a[href$="renda-extra/"],.mmenu a[href$="renda-extra/"]:not(.btn){color:#B8FF3C}
 .nav a{white-space:nowrap}
 @media(min-width:1100px) and (max-width:1279px){.nav a{padding:8px 8px;font-size:14px}}
 .head-cta{display:none}
@@ -696,5 +697,11 @@ a{text-decoration-skip-ink:auto}
 .legal li ol,.legal li ul{margin:8px 0 0;padding-left:1.4em}
 .legal li ol{list-style:decimal}
 /* Bloco Renda extra na página inicial (24/12/2026) */
-.renda .h2{max-width:none;margin-bottom:18px}.renda .lead{max-width:44ch;margin-bottom:28px}.renda-nota{margin-top:18px;font-size:15px;color:var(--muted-c)}
+.renda-grid{display:grid;gap:36px}
+.renda .h2{font-size:clamp(2.4rem,5.2vw,4rem);max-width:11ch;margin:0}
+.renda .lead{max-width:34ch;margin:22px 0 32px}
+.renda-valor{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:44px 24px;border-radius:32px;background:radial-gradient(520px 320px at 100% 0,rgba(184,255,60,.22),transparent 70%),#07090A;color:#F2F5F3;font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1.4}
+.renda-valor span{max-width:24ch}
+.renda-valor strong{color:#B8FF3C;font:800 clamp(4.6rem,10.5vw,8.6rem)/.95 var(--head);letter-spacing:-.05em;white-space:nowrap}
+@media(min-width:900px){.renda-grid{grid-template-columns:1fr 1fr;gap:56px;align-items:stretch}.renda-txt{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.renda-valor{min-height:400px}}
 @media(max-width:599px){.renda .btn{width:100%}}

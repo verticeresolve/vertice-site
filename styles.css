@@ -695,3 +695,6 @@ a{text-decoration-skip-ink:auto}
 /* Termos: lista dentro de lista (Empresa do Zero, 23/12/2026) */
 .legal li ol,.legal li ul{margin:8px 0 0;padding-left:1.4em}
 .legal li ol{list-style:decimal}
+/* Bloco Renda extra na página inicial (24/12/2026) */
+.renda .h2{max-width:none;margin-bottom:18px}.renda .lead{max-width:44ch;margin-bottom:28px}.renda-nota{margin-top:18px;font-size:15px;color:var(--muted-c)}
+@media(max-width:599px){.renda .btn{width:100%}}

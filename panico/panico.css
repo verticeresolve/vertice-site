@@ -1,0 +1,17 @@
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#07090A;color:#F2F5F3;font:17px/1.5 Inter,system-ui,sans-serif;display:grid;place-items:center;padding:24px}
+main{width:100%;max-width:420px}
+.marca{color:#B8FF3C;font-weight:700;margin:0 0 24px}
+h1{font-size:28px;line-height:1.2;margin:0 0 8px}
+#texto{color:#A3ADA8;margin:0 0 24px}
+form>div{margin-bottom:16px}
+label{display:block;margin-bottom:6px;font-size:15px}
+input:not([type=checkbox]){width:100%;min-height:50px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:#161B1A;color:inherit;font-size:17px}
+.linha{display:flex;gap:10px;align-items:center;min-height:44px}
+.linha input{width:20px;height:20px}
+button{width:100%;min-height:52px;border:0;border-radius:12px;background:#B8FF3C;color:#07090A;font-size:17px;font-weight:700;cursor:pointer}
+button:disabled{opacity:.5}
+#cancelar{background:#FAFAF7;margin-top:12px}
+#erro{color:#FFB4A8;min-height:1.5em;margin:0 0 8px}
+:focus-visible{outline:3px solid #B8FF3C;outline-offset:3px}
+[hidden]{display:none!important}

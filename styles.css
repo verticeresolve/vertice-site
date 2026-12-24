@@ -705,3 +705,10 @@ a{text-decoration-skip-ink:auto}
 .renda-valor strong{color:#B8FF3C;font:800 clamp(4.6rem,10.5vw,8.6rem)/.95 var(--head);letter-spacing:-.05em;white-space:nowrap}
 @media(min-width:900px){.renda-grid{grid-template-columns:1fr 1fr;gap:56px;align-items:stretch}.renda-txt{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.renda-valor{min-height:400px}}
 @media(max-width:599px){.renda .btn{width:100%}}
+/* 24/12 (Carlos, voz): contato do rodapé em duas colunas */
+.f-contato{grid-template-columns:repeat(2,minmax(0,max-content));column-gap:32px}
+.f-contato .f-larga{grid-column:1/-1}
+@media(min-width:800px){.f-grid{grid-template-columns:auto auto}.f-grid>div:first-child{grid-column:1/-1}}
+@media(min-width:960px){.f-grid{grid-template-columns:minmax(0,1fr) auto auto;column-gap:clamp(36px,5vw,72px)}.f-grid>div:first-child{grid-column:auto}.f-grid>div:first-child p{max-width:44ch}}
+/* 24/12 (Carlos, voz): última linha do rodapé mais perto do conteúdo */
+.footer .copy{margin-top:24px;padding-top:18px}

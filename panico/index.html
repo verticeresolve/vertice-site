@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://diurnaltapir-n8n.cloudfy.live; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#07090A">
+<title>Confirmação | Vértice</title>
+<link rel="stylesheet" href="panico.css">
+</head>
+<body>
+<main>
+  <p class="marca">vértice</p>
+  <h1 id="titulo">Conferindo o link</h1>
+  <p id="texto" role="status" aria-live="polite">Um instante.</p>
+  <form id="form" hidden novalidate>
+    <div id="c-senha" hidden><label for="senha" id="r-senha">Senha</label><input id="senha" type="password" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+    <div id="c-nova" hidden><label for="nova">Senha nova (12 caracteres ou mais)</label><input id="nova" type="password" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+    <div id="c-nova2" hidden><label for="nova2">Repita a senha nova</label><input id="nova2" type="password" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+    <div id="c-email" hidden><label for="email">Seu e-mail pessoal, para receber os códigos</label><input id="email" type="email" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+    <div id="c-codigo" hidden><label for="codigo">Código de 6 números do e-mail</label><input id="codigo" inputmode="numeric" maxlength="7" autocomplete="one-time-code"></div>
+    <label class="linha" id="c-mostrar" hidden><input id="mostrar" type="checkbox"> Mostrar a senha</label>
+    <p id="erro" role="alert"></p>
+    <button id="enviar" type="submit">Continuar</button>
+  </form>
+  <button id="cancelar" type="button" hidden>Cancelar</button>
+</main>
+<noscript>Esta página precisa de JavaScript.</noscript>
+<script src="panico.js"></script>
+</body>
+</html>

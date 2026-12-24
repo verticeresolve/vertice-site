@@ -49,8 +49,6 @@ s.textContent = ':root{' +
   '@media (prefers-reduced-motion:reduce){.vchat-dica.on{animation:none}}';
 document.head.appendChild(s);
 
-var h = Number(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo', hour: 'numeric', hour12: false })) % 24;
-var saudacao = h >= 5 && h < 12 ? 'bom dia' : (h >= 12 && h < 18 ? 'boa tarde' : 'boa noite');
 try {
   createChat({
     webhookUrl: 'https://diurnaltapir-n8n.cloudfy.live/webhook/a2f37c2f-e265-46bb-9e04-1a56255c0d6b/chat',
@@ -61,8 +59,8 @@ try {
     chatSessionKey: 'sessionId',
     defaultLanguage: 'en',
     initialMessages: [
-      'Ei, ' + saudacao + ', tudo bem? Este é um chat de demonstração: é assim que a IA da Vértice conversa com os clientes da sua empresa.',
-      'Como posso te ajudar?'
+      'Oi, tudo bem? Aqui é a Carla, a IA da Vértice. É assim que eu converso com os clientes da sua empresa.',
+      'Me conta, o que você está precisando?'
     ],
     i18n: { en: {
       title: 'IA da Vértice', subtitle: 'Chat de demonstração', footer: '', getStarted: 'Começar',

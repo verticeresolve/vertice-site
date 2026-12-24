@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
+<meta charset="utf-8"><script src="/manutencao.js" defer></script>
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contratar | Vértice</title>
 <meta name="description" content="Escolha a solução, conte tudo o que você quer e envie o pedido para a Vértice. Você só paga quando aprovar.">
@@ -1069,8 +1070,9 @@
     fetch(WEBHOOK, { method: 'POST', body: fd })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json().catch(function () { return { ok: true }; }); })
       .then(function (j) { if (j && j.ok === false) throw new Error('recusado'); sucesso(); })
-      .catch(function () {
+      .catch(function (e) {
         btn.disabled = false; btVoltar.disabled = false;
+        if (e && e.message === '503') { status.innerHTML = 'As contratações pelo site estão em pausa. Nada foi cobrado. Fale com a gente pelo <a href="' + WA + '" target="_blank" rel="noopener">WhatsApp</a>.'; return; }
         status.innerHTML = 'Não deu para enviar agora. Tente de novo em instantes ou fale com a gente pelo <a href="' + WA + '" target="_blank" rel="noopener">WhatsApp</a>.';
       });
   });

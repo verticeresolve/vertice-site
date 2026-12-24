@@ -1,10 +1,11 @@
 /* Chat de demonstração da IA da Vértice (VRT-11).
    Origem: projetos/vertice-atendimento/chat-site-demo/widget.html (Atendimento). Cores adaptadas à paleta do site (limão/preto).
-   Substitui a bolinha do WhatsApp quando carrega; se o CDN falhar, a bolinha do WhatsApp continua. @n8n/chat fixado em 2.6.4. */
+   Substitui a bolinha do WhatsApp quando carrega; se o CDN falhar, a bolinha do WhatsApp continua. @n8n/chat fixado em 2.6.4.
+   Impressao digital (sha256) dos arquivos: a do CSS esta aqui; a dos .js, no importmap do index.html. Trocou a versao, troque as duas. */
 import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat@2.6.4/dist/chat.bundle.es.js';
 
 var CDN = 'https://cdn.jsdelivr.net/npm/@n8n/chat@2.6.4/dist/style.css';
-var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = CDN; document.head.appendChild(l);
+var l = document.createElement('link'); l.rel = 'stylesheet'; l.crossOrigin = 'anonymous'; l.integrity = 'sha256-pagVKdWpLd7r20si9qLd6btCG5jUrPw6NQhbOK3q414='; l.href = CDN; document.head.appendChild(l);
 var s = document.createElement('style');
 s.textContent = ':root{' +
   '--chat--color-primary:#B8FF3C;--chat--color-primary-shade-50:#9BE01F;--chat--color-primary-shade-100:#9BE01F;' +

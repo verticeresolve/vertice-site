@@ -408,8 +408,13 @@
           <input id="f-site" name="site_url" type="text" tabindex="-1" autocomplete="off">
         </div>
 
+        <div class="ag-campo ct-termos" id="bloco-ciencia" hidden>
+          <label class="ct-check" for="f-ciencia"><input id="f-ciencia" name="ciencia_whatsapp" type="checkbox" value="sim"><span>Entendi que a&nbsp;conexão da&nbsp;IA com&nbsp;o&nbsp;WhatsApp não é&nbsp;a&nbsp;oficial da&nbsp;Meta e&nbsp;que ela pode bloquear o&nbsp;meu&nbsp;número (<a href="../termos/v6-2026-12-24/" target="_blank" rel="noopener">item&nbsp;7.3 dos Termos</a>).</span></label>
+          <p class="ag-erro" id="e-ciencia" hidden>Para contratar a&nbsp;IA, marque que entendeu este&nbsp;ponto.</p>
+        </div>
+
         <div class="ag-campo ct-termos">
-          <label class="ct-check" for="f-aceite"><input id="f-aceite" name="aceite" type="checkbox" value="sim" required><span>Li e&nbsp;concordo com os&nbsp;<a href="../termos/v5-2026-12-23/" target="_blank" rel="noopener">Termos de&nbsp;Contratação</a>.</span></label>
+          <label class="ct-check" for="f-aceite"><input id="f-aceite" name="aceite" type="checkbox" value="sim" required><span>Li e&nbsp;concordo com os&nbsp;<a href="../termos/v6-2026-12-24/" target="_blank" rel="noopener">Termos de&nbsp;Contratação</a>.</span></label>
           <p class="ct-sem-garantia letra-miuda">Nenhum produto da&nbsp;Vértice garante vendas, número de&nbsp;clientes, faturamento ou&nbsp;posição no&nbsp;Google.</p>
           <p class="ag-erro" id="e-aceite" hidden>Para enviar, marque que leu e&nbsp;concorda com os&nbsp;Termos.</p>
         </div>
@@ -451,7 +456,7 @@
   var WEBHOOK = 'https://diurnaltapir-n8n.cloudfy.live/webhook/vertice-contratar';
   /* true só na demo escondida (demo-pos.py): mostra a tela de recebido sem enviar nada */
   var PREVIA = false;
-  var TERMO_VERSAO = 'v5-2026-12-23';
+  var TERMO_VERSAO = 'v6-2026-12-24';
   var WA = 'https://wa.me/5527996304297';
   var MB = 1048576, MAX_MB = 10, MAX_TOTAL_MB = 15, MAX_AUDIO_S = 300, REDUZ_ACIMA = 1.5 * MB;
   var TOTAL_ETAPAS = 6;
@@ -519,6 +524,7 @@
     $('bloco-horario').hidden = !comGoogle && !ia;
     Array.prototype.forEach.call(document.querySelectorAll('.ct-prazo'), function (el) { el.innerHTML = prazo(el.getAttribute('data-frase')); });
     $('ok-ia').hidden = !ia;
+    $('bloco-ciencia').hidden = !ia; /* Termos v6, 7.3: ciência própria do risco no WhatsApp */
     if (previaPronta) atualizaPrev();
   }
   ajusta();
@@ -540,6 +546,7 @@
       $('bloco-outro').hidden = t.value !== 'Outro';
       if (!$('bloco-outro').hidden) $('f-segmento-outro').focus();
     }
+    if (t.name === 'ciencia_whatsapp') limpaErro('ciencia');
     if (t.name !== 'cnpj') limpaErro(t.name); /* o erro do CNPJ/CPF é do próprio conferidor */
     if (t.type === 'file') limpaErro('pedido_arq');
   });
@@ -917,6 +924,7 @@
       if (!temPedido()) e.push('pedido_arq');
       if (totalBytes() > MAX_TOTAL_MB * MB) e.push('total');
     }
+    if (n === 6 && !$('bloco-ciencia').hidden && !$('f-ciencia').checked) e.push('ciencia');
     if (n === 6 && !$('f-aceite').checked) e.push('aceite');
     return e;
   }
@@ -1062,6 +1070,7 @@
     fd.append('horario', se('bloco-horario', 'horario'));
     fd.append('codigo_indicacao', codOk);
     fd.append('resumo', resumoTexto());
+    fd.append('ciencia_do_risco_no_whatsapp', temIA() ? 'sim (Termos, item 7.3)' : '');
     fd.append('aceite', 'sim');
     fd.append('termo_versao', TERMO_VERSAO);
     fd.append('termo_url', location.origin + '/termos/' + TERMO_VERSAO + '/');

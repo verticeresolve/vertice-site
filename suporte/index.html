@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avise um problema | Vértice</title>
+<meta name="description" content="Página para clientes da Vértice avisarem um problema no serviço entregue.">
+<meta name="theme-color" content="#07090A">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://verticeresolve.com.br/suporte/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://diurnaltapir-n8n.cloudfy.live" crossorigin>
+<link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/intertight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css?v=64">
+</head>
+<body class="pg-suporte">
+<a class="skip" href="#form-suporte">Pular para o formulário</a>
+<header class="header scrolled">
+  <div class="container">
+    <a class="logo" href="../index.html" aria-label="Vértice, ir para a página inicial">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6.5 8.5h19" stroke="#B8FF3C" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round"/><path d="M6.5 8.5 16 24.5l9.5-16" fill="none" stroke="#B8FF3C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="8.5" r="3.4" fill="#F2F5F3"/><circle cx="25.5" cy="8.5" r="3.4" fill="#F2F5F3"/><circle cx="16" cy="24.5" r="4.2" fill="#B8FF3C"/></svg>
+      <span class="wordmark">vértice</span>
+    </a>
+    <a class="btn btn-ghost btn-sm" href="../index.html">Voltar ao site</a>
+  </div>
+</header>
+
+<main class="s s-bege agendar">
+  <div class="container">
+    <h1 class="ag-h1">Avise um&nbsp;<span class="kw">problema</span></h1>
+    <p class="lead ag-sub">Para quem já&nbsp;é&nbsp;cliente da&nbsp;Vértice.<br>O&nbsp;seu aviso chega para a&nbsp;gente na&nbsp;hora.</p>
+
+    <form id="form-suporte" class="ag-form" novalidate>
+      <fieldset class="ag-campo" aria-describedby="e-servico">
+        <legend class="ag-q">Em&nbsp;qual serviço?</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="servico" value="Secretária IA" required><span>Secretária&nbsp;IA</span></label>
+          <label class="chip"><input type="radio" name="servico" value="Vendedor IA"><span>Vendedor&nbsp;IA</span></label>
+          <label class="chip"><input type="radio" name="servico" value="Site"><span>Site</span></label>
+          <label class="chip"><input type="radio" name="servico" value="Identidade visual"><span>Identidade visual</span></label>
+          <label class="chip"><input type="radio" name="servico" value="Me Acha no Google"><span>Me Acha no&nbsp;Google</span></label>
+          <label class="chip"><input type="radio" name="servico" value="Google em dia"><span>Google em&nbsp;dia</span></label>
+          <label class="chip"><input type="radio" name="servico" value="Redes sociais"><span>Redes sociais</span></label>
+          <label class="chip"><input type="radio" name="servico" value="Empresa do Zero"><span>Empresa do&nbsp;Zero</span></label>
+          <label class="chip"><input type="radio" name="servico" value="Não sei"><span>Não&nbsp;sei</span></label>
+        </div>
+        <p class="ag-erro" id="e-servico" hidden>Escolha o&nbsp;serviço.</p>
+      </fieldset>
+
+      <div class="ag-campo">
+        <label class="ag-q" for="f-descricao">O&nbsp;que aconteceu?</label>
+        <textarea id="f-descricao" name="descricao" maxlength="1500" aria-describedby="e-descricao" required></textarea>
+        <p class="ag-erro" id="e-descricao" hidden>Conte o&nbsp;que&nbsp;aconteceu.</p>
+        <p class="ag-nota">Tem print? Depois de&nbsp;enviar, você recebe o&nbsp;número do&nbsp;chamado e&nbsp;manda a&nbsp;imagem pelo&nbsp;WhatsApp.</p>
+      </div>
+
+      <fieldset class="ag-campo" aria-describedby="e-urgencia">
+        <legend class="ag-q">Quanto isso atrapalha?</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="urgencia" value="parou_tudo" required><span>Parou&nbsp;tudo</span></label>
+          <label class="chip"><input type="radio" name="urgencia" value="atrapalha"><span>Atrapalha, mas&nbsp;funciona</span></label>
+          <label class="chip"><input type="radio" name="urgencia" value="detalhe"><span>É&nbsp;um&nbsp;detalhe</span></label>
+        </div>
+        <p class="ag-erro" id="e-urgencia" hidden>Escolha uma&nbsp;opção.</p>
+      </fieldset>
+
+      <div class="ag-contato">
+        <div class="ag-campo">
+          <label class="ag-q" for="f-empresa">Nome da&nbsp;empresa</label>
+          <input id="f-empresa" name="empresa" type="text" autocomplete="organization" maxlength="120" aria-describedby="e-empresa" required>
+          <p class="ag-erro" id="e-empresa" hidden>Escreva o&nbsp;nome da&nbsp;empresa.</p>
+        </div>
+        <div class="ag-campo">
+          <label class="ag-q" for="f-nome">Seu nome</label>
+          <input id="f-nome" name="nome" type="text" autocomplete="name" maxlength="80" aria-describedby="e-nome" required>
+          <p class="ag-erro" id="e-nome" hidden>Escreva o&nbsp;seu&nbsp;nome.</p>
+        </div>
+        <div class="ag-campo">
+          <label class="ag-q" for="f-whatsapp">WhatsApp com&nbsp;DDD</label>
+          <input id="f-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" placeholder="(27) 99999-9999" aria-describedby="e-whatsapp" required>
+          <p class="ag-erro" id="e-whatsapp" hidden>Confira o&nbsp;número, com&nbsp;o&nbsp;DDD.</p>
+        </div>
+      </div>
+
+      <div class="ag-mel" aria-hidden="true">
+        <label for="f-site">Deixe em branco</label>
+        <input id="f-site" name="site_url" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="ag-enviar">
+        <button class="btn btn-dark ag-btn" type="submit">Enviar aviso</button>
+        <p class="ag-lgpd letra-miuda">Usamos estes dados só para resolver o&nbsp;problema e&nbsp;falar com&nbsp;você sobre&nbsp;ele. Não&nbsp;escreva senhas aqui. Veja a&nbsp;<a href="../politica-de-privacidade.html">Política de&nbsp;Privacidade</a>.</p>
+      </div>
+      <p class="ag-status" role="status" aria-live="polite"></p>
+      <p class="ag-falha" id="sp-falha" role="alert" tabindex="-1" hidden><span id="sp-falha-txt"></span> <a id="sp-falha-zap" href="https://wa.me/5527996304297" target="_blank" rel="noopener">Avise pelo&nbsp;WhatsApp</a>.</p>
+    </form>
+
+    <div class="ct-ok" id="sp-ok" tabindex="-1" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h2>Chamado <span id="sp-num"></span></h2>
+      <p>Recebemos o&nbsp;seu&nbsp;aviso. A&nbsp;gente fala com&nbsp;você pelo&nbsp;WhatsApp.</p>
+      <p>Se&nbsp;tiver um&nbsp;print, mande agora com&nbsp;o&nbsp;número do&nbsp;chamado.</p>
+      <a class="btn btn-dark" id="sp-zap" href="https://wa.me/5527996304297" target="_blank" rel="noopener">Mandar print no&nbsp;WhatsApp</a>
+    </div>
+  </div>
+</main>
+
+<footer class="footer" style="padding-bottom:28px">
+  <div class="container"><div class="copy" style="margin-top:0;padding-top:0;border:0"><span>© 2026&nbsp;Vértice. Todos os&nbsp;direitos&nbsp;reservados.</span></div></div>
+</footer>
+
+<script>
+(function () {
+  /* n8n VRT-17 (projetos/vertice-atendimento/canal-de-problemas.md) */
+  var WEBHOOK = 'https://diurnaltapir-n8n.cloudfy.live/webhook/vrt-chamados';
+  var ZAP = 'https://wa.me/5527996304297?text=';
+  var CAMPOS = ['servico', 'descricao', 'urgencia', 'empresa', 'nome', 'whatsapp'];
+  var $ = function (i) { return document.getElementById(i); };
+  var f = $('form-suporte'), btn = f.querySelector('.ag-btn'), status = f.querySelector('.ag-status'), falha = $('sp-falha'), zap = $('f-whatsapp');
+
+  function valor(n) {
+    var el = f.querySelector('[name="' + n + '"]:checked') || f.querySelector('[name="' + n + '"]:not([type="radio"])');
+    return el ? el.value.trim() : '';
+  }
+  function limpaErro(n) {
+    var el = $('e-' + n);
+    if (el) el.hidden = true;
+    if (!btn.disabled && !f.querySelector('.ag-erro:not([hidden])')) status.textContent = '';
+  }
+  f.addEventListener('change', function (e) { limpaErro(e.target.name); });
+  f.addEventListener('input', function (e) { limpaErro(e.target.name); });
+
+  /* máscara leve do WhatsApp: (27) 99999-9999 */
+  zap.addEventListener('input', function () {
+    var d = zap.value.replace(/\D/g, '');
+    if (d.length > 11 && d.indexOf('55') === 0) d = d.slice(2);
+    d = d.slice(0, 11);
+    var t = d;
+    if (d.length > 2) t = '(' + d.slice(0, 2) + ') ' + d.slice(2);
+    if (d.length > 7) t = '(' + d.slice(0, 2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(-4);
+    zap.value = t;
+  });
+
+  function mostraErros(erros) {
+    erros.forEach(function (n) { $('e-' + n).hidden = false; });
+    var alvo = $('e-' + erros[0]).closest('.ag-campo');
+    alvo.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    alvo.querySelector('input,textarea').focus({ preventScroll: true });
+    status.textContent = 'Falta preencher ' + (erros.length === 1 ? '1 campo.' : erros.length + ' campos.');
+  }
+
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (btn.disabled) return;
+    var d = { site_url: valor('site_url') };
+    CAMPOS.forEach(function (n) { d[n] = valor(n); });
+    d.whatsapp = d.whatsapp.replace(/\D/g, '');
+    var erros = CAMPOS.filter(function (n) {
+      if (n === 'whatsapp') return !/^[1-9]\d{9,10}$/.test(d.whatsapp);
+      return n === 'descricao' ? d.descricao.length < 5 : !d[n];
+    });
+    falha.hidden = true;
+    if (erros.length) { mostraErros(erros); return; }
+    btn.disabled = true;
+    status.textContent = 'Enviando...';
+    var ctl = window.AbortController ? new AbortController() : null;
+    var t = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
+    fetch(WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d), signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.json(); }).catch(function () { return {}; })
+      .then(function (j) {
+        clearTimeout(t);
+        btn.disabled = false;
+        status.textContent = '';
+        if (j && j.ok === true && j.numero) { pronto(j.numero, d); return; }
+        if (j && CAMPOS.indexOf(j.motivo) > -1) { mostraErros([j.motivo]); return; }
+        $('sp-falha-txt').textContent = j && j.motivo === 'limite' ? 'J\u00e1 recebemos v\u00e1rios avisos daqui hoje.' : 'O\u00a0envio n\u00e3o\u00a0funcionou.';
+        $('sp-falha-zap').href = ZAP + encodeURIComponent('Oi! Já sou cliente e quero avisar um problema.\nEmpresa: ' + d.empresa + '\nServiço: ' + d.servico + '\nO que aconteceu: ' + d.descricao.slice(0, 600));
+        falha.hidden = false;
+        falha.focus();
+      });
+  });
+
+  function pronto(numero, d) {
+    $('sp-num').textContent = numero;
+    $('sp-zap').href = ZAP + encodeURIComponent('Oi! Sou da ' + d.empresa + '. Chamado ' + numero + ', segue o print.');
+    f.hidden = true;
+    document.querySelector('.ag-sub').hidden = true;
+    $('sp-ok').hidden = false;
+    window.scrollTo(0, 0);
+    $('sp-ok').focus({ preventScroll: true });
+  }
+})();
+</script>
+</body>
+</html>

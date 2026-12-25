@@ -31,7 +31,7 @@ Bike elétrica e mobilidade, carros e motos, estética, clínicas e consultório
 ## Páginas
 - [Início](https://verticeresolve.com.br/): o que a IA faz, o assistente de gestão, preços e dúvidas.
 - [Para quem é](https://verticeresolve.com.br/para/): uma página por ramo.
-- [Agendar uma conversa](https://verticeresolve.com.br/agendar/): formulário curto. Conversa online ou presencial (na Grande Vitória).
+- [Agendar uma conversa](https://verticeresolve.com.br/agendar/): formulário curto. Conversa online, por vídeo.
 - [Renda extra](https://verticeresolve.com.br/renda-extra/): programa de indicação aberto a qualquer pessoa com PIX no próprio CPF ou no CNPJ da própria empresa; R$ 300 por empresa que fechar compra a partir de R$ 1.500. Não é salário nem promessa de ganho.
 - [Blog](https://verticeresolve.com.br/blog/): artigos sobre atendimento no WhatsApp.
 - [IA para WhatsApp: o que faz, quanto custa e como escolher](https://verticeresolve.com.br/blog/ia-para-whatsapp/): IA para WhatsApp atende, agenda e avisa quando o cliente está pronto. Veja o que ela faz, quanto custa e o que perguntar antes de escolher.

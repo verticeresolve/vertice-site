@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><script src="/manutencao.js" defer></script>
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Título genérico de propósito: o nome da empresa e o código do link (depois do #) nunca vão ao Google. -->
+<title>Teste da IA | Vértice</title>
+<meta name="description" content="Demonstração da IA de atendimento da Vértice.">
+<meta name="theme-color" content="#07090A">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://diurnaltapir-n8n.cloudfy.live" crossorigin>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/intertight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=66">
+<script src="/medicao.js" defer></script>
+<style>
+.t-main{padding:22px 0 40px}
+.t-h1{font-size:clamp(1.7rem,4.6vw,3.2rem);line-height:1.12;overflow-wrap:anywhere}
+.t-aviso{margin-top:12px;padding-left:12px;border-left:4px solid var(--preto);font-size:15px;line-height:1.45;max-width:52ch}
+.t-dica{display:none}
+.t-chat{margin-top:16px;display:flex;flex-direction:column;height:clamp(340px,54vh,460px);background:#F4F5F2;border:1px solid var(--line-c);border-radius:var(--r);overflow:hidden}
+.t-topo{background:var(--preto);color:var(--claro);padding:12px 16px;font:600 15px/1.3 var(--body)}
+.t-topo span{display:block;font-weight:400;font-size:13px;color:var(--muted-p)}
+.t-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.t-msg{max-width:86%;padding:10px 14px;border-radius:16px;font-size:16px;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere}
+.t-ia{align-self:flex-start;background:#fff;border:1px solid #E4E7E2;border-bottom-left-radius:6px}
+.t-eu{align-self:flex-end;background:var(--limao);border-bottom-right-radius:6px}
+.t-ideias{display:flex;flex-wrap:wrap;gap:8px}
+.t-ideias button{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--preto);background:transparent;color:var(--preto);font:500 15px/1.2 var(--body);cursor:pointer}
+.t-ideias button:hover{background:var(--preto);color:var(--limao)}
+.t-form{display:flex;gap:8px;padding:10px;background:#fff;border-top:1px solid #E4E7E2}
+.t-form input{flex:1;min-width:0;height:48px;padding:0 14px;border:1px solid #8B948F;border-radius:14px;background:#fff;color:var(--preto);font:400 16px/1.2 var(--body)}
+.t-form button{flex:none;width:48px;height:48px;border:0;border-radius:14px;background:var(--preto);color:var(--limao);display:grid;place-items:center;cursor:pointer}
+.t-form button svg{width:22px;height:22px}
+.t-form :disabled{opacity:.5;cursor:default}
+.t-priv{margin-top:8px;font-size:14px;line-height:1.4;color:var(--muted-c)}
+.t-cta{margin-top:20px;display:grid;gap:10px}
+.t-preco{font-size:16px;line-height:1.45}
+[hidden]{display:none!important}
+/* no celular o aviso de cookies fica no fim da página: por cima, ele cobria o campo de escrever */
+@media(max-width:959px){.vrt-ck{position:static!important;margin:16px auto}}
+@media(min-width:600px){.t-cta .t-bts{display:flex;gap:10px}}
+.t-bts{display:grid;gap:10px}
+@media(min-width:960px){
+  .t-main{padding:56px 0 64px}
+  .t-grade{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+  .t-chat{margin-top:0;height:480px}
+  .t-aviso{margin-top:22px;font-size:17px}
+  .t-dica{display:block;margin-top:22px;color:var(--muted-c);max-width:44ch}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#t-area">Pular para a conversa</a>
+<header class="header scrolled">
+  <div class="container">
+    <a class="logo" href="/" aria-label="Vértice, ir para a página inicial">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6.5 8.5h19" stroke="#B8FF3C" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round"/><path d="M6.5 8.5 16 24.5l9.5-16" fill="none" stroke="#B8FF3C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="8.5" r="3.4" fill="#F2F5F3"/><circle cx="25.5" cy="8.5" r="3.4" fill="#F2F5F3"/><circle cx="16" cy="24.5" r="4.2" fill="#B8FF3C"/></svg>
+      <span class="wordmark">vértice</span>
+    </a>
+  </div>
+</header>
+
+<main class="s-bege t-main">
+  <div class="container t-grade">
+    <div>
+      <h1 class="t-h1" id="t-titulo">Teste da&nbsp;IA</h1>
+      <p class="t-aviso" id="t-aviso" role="status">Abrindo o&nbsp;teste...</p>
+      <p class="t-dica" id="t-dica" hidden>Escreva como se&nbsp;fosse cliente: pergunte de&nbsp;um serviço, do&nbsp;endereço ou&nbsp;de um&nbsp;horário.</p>
+    </div>
+    <div>
+      <section id="t-area" aria-label="Conversa com a IA" hidden>
+        <div class="t-chat">
+          <div class="t-topo">IA da&nbsp;Vértice<span>Demonstração: horários são&nbsp;simulados</span></div>
+          <div class="t-log" id="t-log" role="log" aria-live="polite" tabindex="0" aria-label="Mensagens"></div>
+          <form class="t-form" id="t-form">
+            <label class="sr" for="t-txt">Sua mensagem</label>
+            <input id="t-txt" type="text" maxlength="500" autocomplete="off" enterkeyhint="send" placeholder="Escreva como cliente">
+            <button type="submit" id="t-env" aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </form>
+        </div>
+        <p class="t-priv">Não escreva dados pessoais nem de&nbsp;saúde. A&nbsp;conversa some em&nbsp;2&nbsp;horas. <a href="/politica-de-privacidade.html">Privacidade</a></p>
+      </section>
+      <div class="t-cta" id="t-cta" hidden>
+        <p class="t-preco" id="t-preco"><b>Secretária IA: R$&nbsp;1.500 por&nbsp;mês.</b> Você testa 15&nbsp;dias e&nbsp;só&nbsp;paga se&nbsp;gostar.</p>
+        <div class="t-bts">
+          <a class="btn btn-dark" target="_blank" rel="noopener" href="https://wa.me/5527996304297?text=Oi!%20Fiz%20o%20teste%20da%20IA%20e%20quero%20saber%20mais.">Falar com a&nbsp;Vértice</a>
+          <a class="btn btn-contorno" id="t-contratar" href="/contratar/?produto=secretaria_ia&amp;de=teste-ia">Ver preço e&nbsp;contratar</a>
+        </div>
+      </div>
+      <noscript><p>Para testar, ligue o&nbsp;JavaScript do&nbsp;navegador ou fale com a&nbsp;gente no&nbsp;<a href="https://wa.me/5527996304297">WhatsApp</a>.</p></noscript>
+    </div>
+  </div>
+</main>
+
+<footer class="footer" style="padding-bottom:28px">
+  <div class="container"><div class="copy" style="margin-top:0;padding-top:0;border:0"><span><span style="white-space:nowrap;margin-right:14px">© 2026 Vértice</span> <span style="white-space:nowrap">CNPJ 36.734.637/0001-59</span></span><a href="/termos/">Termos</a><a href="/politica-de-privacidade.html">Privacidade</a></div></div>
+</footer>
+
+<script>
+/* Teste da IA por clínica (n8n: VRT-21). O código vem depois do #: o navegador não o manda ao servidor do site nem ao Google.
+   Nome e dados da clínica vêm do n8n. Nada de clínica fica neste repositório. */
+(function () {
+  'use strict';
+  var API = 'https://diurnaltapir-n8n.cloudfy.live/webhook/vrt-teste-clinica';
+  var $ = function (id) { return document.getElementById(id); };
+  var codigo = (/^#([A-Za-z0-9]{20,40})$/.exec(location.hash) || [])[1] || '';
+  var sessao = '', ocupado = false, ideias = null;
+  try { sessao = crypto.randomUUID(); } catch (e) { while (sessao.length < 32) sessao += Math.random().toString(36).slice(2); sessao = sessao.slice(0, 32); }
+  addEventListener('hashchange', function () { location.reload(); });
+
+  var AVISOS = {
+    link: 'Este link de teste não está valendo. Peça um novo pelo WhatsApp.',
+    pausa: 'O teste está em pausa agora. Fale com a gente pelo WhatsApp.',
+    fim: 'O teste chegou ao limite de mensagens de hoje. Para continuar, fale com a Vértice pelo botão abaixo.',
+    minuto: 'Chegaram muitas mensagens em pouco tempo. Espere um minuto e escreva de novo.',
+    erro: 'Não consegui responder agora. Tente de novo daqui a pouco ou fale com a Vértice pelo botão abaixo.'
+  };
+  function pedir(dados) {
+    var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 45000);
+    dados.codigo = codigo; dados.sessao = sessao;
+    return fetch(API, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dados), signal: c.signal })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .catch(function () { return { ok: false, motivo: 'erro' }; })
+      .then(function (r) { clearTimeout(t); return r; });
+  }
+  function balao(texto, classe) {
+    var d = document.createElement('div'); d.className = 't-msg ' + classe; d.textContent = texto;
+    $('t-log').appendChild(d); $('t-log').scrollTop = $('t-log').scrollHeight; return d;
+  }
+  function travar(v) { ocupado = v; $('t-env').disabled = v; }
+  function enviar(texto) {
+    texto = texto.trim(); if (!texto || ocupado) return;
+    if (ideias) { ideias.remove(); ideias = null; }
+    balao(texto, 't-eu'); $('t-txt').value = ''; travar(true);
+    var espera = balao('Escrevendo...', 't-ia');
+    pedir({ acao: 'mensagem', texto: texto }).then(function (r) {
+      espera.remove(); travar(false);
+      balao(r.ok && r.output ? r.output : (AVISOS[r.motivo] || AVISOS.erro), 't-ia');
+      if (!r.ok && /^(fim|link|pausa)$/.test(r.motivo)) { $('t-txt').disabled = true; $('t-env').disabled = true; }
+    });
+  }
+  function semTeste(motivo) {
+    $('t-aviso').textContent = motivo === 'erro' ? 'O teste não abriu agora. Recarregue a página daqui a pouco ou fale com a gente.' : (AVISOS[motivo] || AVISOS.link);
+    $('t-preco').hidden = true; $('t-contratar').hidden = true; $('t-cta').hidden = false;
+  }
+  $('t-form').addEventListener('submit', function (e) { e.preventDefault(); enviar($('t-txt').value); });
+
+  if (!codigo) return semTeste('link');
+  pedir({ acao: 'abrir' }).then(function (r) {
+    if (!r.ok || !r.clinica) return semTeste(r.motivo);
+    var nome = r.artigo + ' ' + r.clinica;
+    $('t-titulo').textContent = 'Teste da\u00a0IA para ' + ({ da: 'a ', 'do': 'o ' }[r.artigo] || '') + r.clinica;
+    $('t-aviso').textContent = 'Demonstração da\u00a0Vértice. Não é o atendimento oficial ' + nome + ' e não marca horário de\u00a0verdade.';
+    $('t-dica').hidden = $('t-area').hidden = $('t-cta').hidden = false;
+    balao('Oi, tudo bem? Aqui é a IA, respondendo como seria no WhatsApp ' + nome + '. O que você procura?', 't-ia');
+    ideias = document.createElement('div'); ideias.className = 't-ideias';
+    ['Quais serviços vocês fazem?', 'Tem horário esta semana?', 'Onde fica?'].forEach(function (x) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = x;
+      b.addEventListener('click', function () { enviar(x); }); ideias.appendChild(b);
+    });
+    $('t-log').appendChild(ideias);
+  });
+})();
+</script>
+</body>
+</html>

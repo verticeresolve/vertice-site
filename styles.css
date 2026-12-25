@@ -712,3 +712,11 @@ a{text-decoration-skip-ink:auto}
 @media(min-width:960px){.f-grid{grid-template-columns:minmax(0,1fr) auto auto;column-gap:clamp(36px,5vw,72px)}.f-grid>div:first-child{grid-column:auto}.f-grid>div:first-child p{max-width:44ch}}
 /* 24/12 (Carlos, voz): última linha do rodapé mais perto do conteúdo */
 .footer .copy{margin-top:24px;padding-top:18px}
+/* 25/12/2026: mapa de links do rodapé */
+.f-mapa{display:grid;gap:26px;margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
+.footer .f-mapa .f-tit{margin-bottom:12px}
+.footer .f-mapa ul{display:flex;flex-wrap:wrap;gap:4px 20px;grid-template-columns:none}
+.footer .f-mapa li,.footer .f-mapa a{font-size:14px}
+.footer .f-mapa a{display:inline-block;padding:5px 0;color:var(--muted-p)}
+.footer .f-mapa a:hover{color:var(--limao)}
+@media(min-width:960px){.f-mapa{grid-template-columns:auto 1fr 1.6fr;column-gap:clamp(36px,5vw,72px)}.footer .f-mapa>div:first-child ul{flex-direction:column}}

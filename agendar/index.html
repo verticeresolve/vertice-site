@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://diurnaltapir-n8n.cloudfy.live" crossorigin>
 <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/intertight-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../styles.css?v=74">
+<link rel="stylesheet" href="../styles.css?v=75">
 <script src="/medicao.js" defer></script>
 </head>
 <body class="pg-agendar">
@@ -35,7 +35,7 @@
 
     <form id="form-agendar" class="ag-form" novalidate>
       <div class="ag-campo">
-        <label class="ag-q" for="f-empresa">Nome da&nbsp;empresa</label>
+        <label class="ag-q" for="f-empresa">Nome da&nbsp;empresa ou&nbsp;da&nbsp;ideia</label>
         <input id="f-empresa" name="empresa" type="text" autocomplete="organization" maxlength="120" required>
         <p class="ag-erro" id="e-empresa" hidden>Escreva o&nbsp;nome da&nbsp;empresa.</p>
       </div>
@@ -51,6 +51,7 @@
           <label class="chip"><input type="radio" name="ramo" value="Escolas e cursos"><span>Escolas e&nbsp;cursos</span></label>
           <label class="chip"><input type="radio" name="ramo" value="Autopeças"><span>Autopeças</span></label>
           <label class="chip"><input type="radio" name="ramo" value="Materiais e ferramentas"><span>Materiais e&nbsp;ferramentas</span></label>
+          <label class="chip"><input type="radio" name="ramo" value="Outro: ideia nova"><span>Ainda é&nbsp;uma ideia</span></label>
           <label class="chip"><input type="radio" name="ramo" value="Outro"><span>Outro</span></label>
         </div>
         <div class="ag-outro" id="bloco-outro" hidden>
@@ -75,6 +76,7 @@
       <fieldset class="ag-campo" aria-describedby="e-interesse">
         <legend class="ag-q">O&nbsp;que interessa agora? <span class="ag-dica">Pode marcar mais de&nbsp;um.</span></legend>
         <div class="chips">
+          <label class="chip"><input type="checkbox" name="interesse" value="Aplicativo, sistema ou jogo"><span>Aplicativo, sistema ou&nbsp;jogo</span></label>
           <label class="chip"><input type="checkbox" name="interesse" value="Site"><span>Site</span></label>
           <label class="chip"><input type="checkbox" name="interesse" value="Identidade visual"><span>Identidade visual</span></label>
           <label class="chip"><input type="checkbox" name="interesse" value="IA secretária no WhatsApp"><span>IA secretária no&nbsp;WhatsApp</span></label>
@@ -88,7 +90,7 @@
       </fieldset>
 
       <div class="ag-campo">
-        <label class="ag-q" for="f-problema">Qual é&nbsp;o&nbsp;maior problema hoje? <span class="ag-dica">Opcional.</span></label>
+        <label class="ag-q" for="f-problema">O&nbsp;que você quer resolver ou&nbsp;criar? <span class="ag-dica">Opcional.</span></label>
         <input id="f-problema" name="problema" type="text" maxlength="200">
       </div>
 
@@ -145,7 +147,9 @@
   var qs = new URLSearchParams(location.search);
   var origem = (qs.get('origem') || qs.get('de') || 'site').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40) || 'site';
   /* códigos combinados com o webhook (VRT-7, projetos/vertice-atendimento/pre-briefing-webhook.md) */
-  var COD = { 'Site': 'site', 'Identidade visual': 'identidade_visual', 'IA secretária no WhatsApp': 'ia_secretaria', 'IA vendedora': 'ia_vendedora',
+  /* projeto sob medida: o webhook ainda não tem código próprio; vai como nao_sei, com o aviso no texto */
+  var PROJ = 'Aplicativo, sistema ou jogo';
+  var COD = { 'Aplicativo, sistema ou jogo': 'nao_sei', 'Site': 'site', 'Identidade visual': 'identidade_visual', 'IA secretária no WhatsApp': 'ia_secretaria', 'IA vendedora': 'ia_vendedora',
     'Me Acha no Google': 'me_acha_no_google', 'Redes sociais': 'redes_sociais', 'Empresa do Zero': 'empresa_do_zero', 'Ainda não sei': 'nao_sei' };
   var FUNC = { 'Só eu': '1', '2 a 5': '2-5', '6 a 20': '6-20', '21 a 50': '21-50', 'Mais de 50': '50+' };
 
@@ -200,7 +204,7 @@
       tamanho: valor('tamanho'),
       funcionarios: FUNC[valor('tamanho')] || '',
       interesses: marcados('interesse').map(function (v) { return COD[v]; }),
-      problema: valor('problema'),
+      problema: ((marcados('interesse').indexOf(PROJ) > -1 ? 'PROJETO SOB MEDIDA. ' : '') + valor('problema')).slice(0, 200),
       formato_reuniao: valor('formato_reuniao'),  /* sempre online desde 25/12/2026 */
       local_reuniao: '',
       nome: valor('nome'),

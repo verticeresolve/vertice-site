@@ -829,3 +829,5 @@ a{text-decoration-skip-ink:auto}
 .topo-sh h1{max-width:none}
 #ia .dono-tag{width:fit-content}
 @media(min-width:980px){.topo-sh h1{font-size:clamp(3.1rem,5.1vw,4.4rem)}}
+
+.slogan{font-weight:700;font-size:clamp(1.15rem,2.2vw,1.5rem);line-height:1.25;color:#F2F5F3;margin:0 0 14px}.slogan span{color:#B8FF3C}.footer .slogan{font-size:1.1rem;color:#B8FF3C;margin:10px 0 8px}

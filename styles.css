@@ -786,3 +786,43 @@ a{text-decoration-skip-ink:auto}
 .longe p{font-size:1.12rem;line-height:1.5;color:#fff}
 @media(min-width:860px){.sonhos{grid-template-columns:repeat(4,1fr);column-gap:32px}.sonhos li{border-bottom:0;padding:24px 0 0}.longe{grid-template-columns:1fr 1fr;gap:48px;align-items:center}}
 @media(min-width:860px){.proj-topo{grid-template-columns:1.45fr .8fr}#h-proj{font-size:clamp(3.4rem,5.4vw,4.8rem)}}
+/* linguagem de software house */
+:root{--mono:ui-monospace,"Cascadia Code",Consolas,Menlo,monospace}
+.cod-tag{font:600 1rem/1 var(--mono);color:var(--limao);margin-bottom:22px}
+.cursor{display:inline-block;width:.42em;height:.1em;margin-left:.08em;background:var(--limao);animation:pisca 1.1s steps(1) infinite}
+@keyframes pisca{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.cursor{animation:none}}
+.codigo{margin:0 0 -34px;padding:20px 22px 56px;border:2px solid #2A3235;border-radius:12px;background:#0D1112;color:#DCE3DF;font:500 clamp(.74rem,1.15vw,.92rem)/1.65 var(--mono);overflow:hidden;white-space:pre}
+.codigo i{color:#7F8B86;font-style:normal}.codigo b{color:var(--limao);font-weight:600}.codigo u{color:#F0D9A8;text-decoration:none}
+.topo-obra .case-site{position:relative;margin-left:clamp(0px,3vw,40px)}
+.caminhos{display:grid;gap:16px}
+.cam{display:flex;flex-direction:column;gap:16px;padding:clamp(28px,4vw,52px);border-radius:var(--r);text-decoration:none;min-height:clamp(260px,26vw,360px);transition:transform .35s var(--ease)}
+.cam h3{font-size:clamp(2.1rem,4vw,3.4rem);line-height:1.02;letter-spacing:-.045em}
+.cam p{font-size:1.15rem;line-height:1.5;max-width:34ch}
+.cam b{margin-top:auto;display:inline-flex;align-items:center;gap:12px;font:700 1.1rem/1 var(--head)}
+.cam svg{width:22px;height:22px;transition:transform .3s var(--ease)}
+.cam-ideia{background:var(--preto);color:var(--claro)}.cam-ideia b{color:var(--limao)}
+.cam-emp{background:var(--limao);color:var(--preto)}
+@media(hover:hover){.cam:hover svg{transform:translateX(6px)}}
+@media(min-width:860px){.caminhos{grid-template-columns:1fr 1fr}.sonhos{grid-template-columns:repeat(3,1fr)}}
+.gami{margin-top:clamp(32px,4vw,52px);padding:clamp(28px,4vw,52px);border-radius:20px;background:var(--limao);color:var(--preto);display:grid;gap:28px}
+.gami h3{font-size:clamp(2.1rem,4vw,3.4rem);line-height:1;letter-spacing:-.045em;margin-bottom:16px}
+.gami p{font-size:1.15rem;line-height:1.5;max-width:36ch}
+.gami ul{display:grid;align-content:center}
+.gami li{padding:14px 0;border-top:1px solid rgba(0,0,0,.28);font-size:1.05rem;line-height:1.45}
+.gami li:first-child{border-top:0}
+.gami+.longe{margin-top:16px}
+@media(min-width:860px){.gami{grid-template-columns:1fr 1fr;gap:56px;align-items:center}}
+.emp{border-top:2px solid var(--preto)}
+.emp li{display:grid;gap:18px;padding:28px 0;border-bottom:1px solid rgba(0,0,0,.28)}
+.emp h3{font-size:clamp(1.6rem,2.8vw,2.3rem);margin-bottom:8px}
+.emp p{font-size:1.1rem;line-height:1.45;max-width:46ch}
+.emp-links{display:flex;flex-wrap:wrap;gap:10px}
+.emp-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--preto);color:var(--claro);font:600 1rem/1 var(--body);text-decoration:none}
+.emp-links a:hover{color:var(--limao)}
+@media(min-width:860px){.emp li{grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}.emp-links{justify-content:flex-end}}
+.grupo{font-size:clamp(1.6rem,2.8vw,2.3rem);margin:clamp(48px,6vw,80px) 0 24px;scroll-margin-top:90px}
+.extras{margin-top:0}
+.cur-l{white-space:nowrap;margin-right:-.5em}
+.topo-grid>*{min-width:0}
+#gamificacao{scroll-margin-top:90px}

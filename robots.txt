@@ -17,4 +17,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://verticeresolve.com.br/sitemap.xml
+Sitemap: https://verticecore.com.br/sitemap.xml

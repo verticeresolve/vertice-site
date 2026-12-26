@@ -720,3 +720,59 @@ a{text-decoration-skip-ink:auto}
 .footer .f-mapa a{display:inline-block;padding:5px 0;color:var(--muted-p)}
 .footer .f-mapa a:hover{color:var(--limao)}
 @media(min-width:960px){.f-mapa{grid-template-columns:auto 1fr 1.6fr;column-gap:clamp(36px,5vw,72px)}.footer .f-mapa>div:first-child ul{flex-direction:column}}
+
+/* ---------- projeto sob medida (protótipo 26/12/2026) ---------- */
+.proj-topo{display:grid;gap:24px;align-items:end}
+.proj-topo .lead{margin-top:0}
+.proj-valor{margin-top:16px;font:600 1.1rem/1.4 var(--body);color:var(--limao)}
+.proj-passos{display:grid;gap:28px;margin:clamp(40px,6vw,72px) 0;counter-reset:p}
+.proj-passos li{counter-increment:p;display:grid;grid-template-columns:auto 1fr;column-gap:18px;row-gap:6px}
+.proj-passos li::before{content:counter(p);grid-row:1/3;font:700 3rem/.9 var(--head);letter-spacing:-.04em;color:var(--limao)}
+.proj-passos b{font:700 1.35rem/1.2 var(--head);letter-spacing:-.02em}
+.proj-passos span{color:var(--muted-p);font-size:1.05rem;line-height:1.5}
+.case{background:var(--limao);color:var(--preto);border-radius:var(--r);padding:clamp(24px,4vw,56px);display:grid;gap:36px;overflow:hidden}
+.case-tag{font:700 15px/1 var(--head)}
+.case h3{font-size:clamp(1.9rem,3.4vw,2.8rem);margin:14px 0 16px}
+.case-txt p:not(.case-tag){font-size:1.12rem;line-height:1.5}
+.case-txt ul{margin-top:20px;display:grid;gap:10px}
+.case-txt li{position:relative;padding-left:26px;font-weight:600;line-height:1.4}
+.case-txt li::before{content:"";position:absolute;left:2px;top:.42em;width:12px;height:6px;border:solid var(--preto);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.case-telas{position:relative;padding:0 0 40px;align-self:center}
+.case-site{background:#fff;border-radius:12px;overflow:hidden;border:2px solid var(--preto)}
+.case-site i{display:block;height:22px;background:radial-gradient(circle at 14px 11px,var(--limao) 4px,transparent 4.5px),radial-gradient(circle at 30px 11px,#F2F5F3 4px,transparent 4.5px),var(--preto)}
+.case-cel{position:absolute;right:-4px;bottom:0;width:27%;border:4px solid var(--preto);border-radius:18px;overflow:hidden;background:#fff}
+.proj-cta{margin-top:clamp(32px,4vw,48px)}
+@media(max-width:599px){.proj-cta .btn{width:100%}}
+@media(min-width:860px){.proj-topo{grid-template-columns:1.1fr .9fr;gap:56px}.proj-passos{grid-template-columns:repeat(3,1fr);gap:40px}}
+@media(min-width:960px){.case{grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}}
+
+.case-site img,.case-cel img{width:100%;height:auto}
+.proj-tag{color:var(--preto);border-color:var(--preto)}
+.s-bege .proj-valor{color:var(--preto)}
+.s-bege .proj-passos li::before{color:var(--preto)}
+.s-bege .proj-passos span{color:var(--muted-c)}
+.s-bege .case{background:var(--preto);color:var(--claro)}
+.s-bege .case .case-tag{color:var(--limao)}
+.s-bege .case li::before{border-color:var(--limao)}
+.s-bege .case .case-site,.s-bege .case .case-cel{border-color:#2A3235}
+.topo-sh{padding-top:clamp(28px,4vw,64px)}
+.topo-grid{display:grid;gap:48px;align-items:center}
+.topo-sh h1{font-size:clamp(2.7rem,6.4vw,5rem);letter-spacing:-.05em;line-height:1;max-width:12ch}
+.topo-sh .sub{color:var(--muted-p);font-size:clamp(1.1rem,1.7vw,1.32rem);line-height:1.5;max-width:40ch;margin:26px 0 32px}
+.topo-obra{position:relative;padding-bottom:44px}
+.topo-obra .case-site,.topo-obra .case-cel{border-color:#2A3235}
+@media(max-width:599px){.topo-sh .btn{width:100%}}
+@media(min-width:980px){.topo-grid{grid-template-columns:1fr 1fr;gap:64px}.topo-grid{gap:56px;grid-template-columns:.92fr 1.08fr}}
+.hero .ia-tit{font-size:clamp(2.5rem,6.2vw,4.6rem);max-width:15ch;line-height:1.02;letter-spacing:-.05em}
+.hero .ia-tit .kw{display:block;margin-bottom:-.07em}
+.hero .ia-tit .nw{white-space:nowrap}
+#ia{padding-top:var(--sec)}
+.serv{border-top:2px solid var(--preto)}
+.serv li{border-bottom:1px solid #D5DAD6}
+.serv a{display:grid;gap:6px;padding:24px 0;text-decoration:none;transition:padding .3s var(--ease),background .3s}
+.serv h3{font-size:clamp(1.5rem,2.6vw,2.1rem)}
+.serv p{color:var(--muted-c);font-size:1.08rem;line-height:1.45}
+.serv b{font:600 1rem/1.3 var(--body)}
+@media(min-width:860px){.serv a{grid-template-columns:1.15fr 1.25fr 13.5em;gap:32px;align-items:center;padding:28px 0}.serv a:hover{background:var(--limao);padding-inline:24px}}
+
+@media(min-width:860px){.serv b{text-align:right}}

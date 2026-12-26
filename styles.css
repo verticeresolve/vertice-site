@@ -826,3 +826,6 @@ a{text-decoration-skip-ink:auto}
 .cur-l{white-space:nowrap;margin-right:-.5em}
 .topo-grid>*{min-width:0}
 #gamificacao{scroll-margin-top:90px}
+.topo-sh h1{max-width:none}
+#ia .dono-tag{width:fit-content}
+@media(min-width:980px){.topo-sh h1{font-size:clamp(3.4rem,5.6vw,4.9rem)}}

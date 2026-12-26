@@ -60,11 +60,11 @@ try {
     chatSessionKey: 'sessionId',
     defaultLanguage: 'en',
     initialMessages: [
-      'Oi, tudo bem? Aqui é a Carla, a IA da Vértice. É assim que eu converso com os clientes da sua empresa.',
+      'Oi, tudo bem? Aqui é a Carla, a IA da Vértice. Pode me contar uma ideia ou perguntar de site, sistema, aplicativo, marca e IA.',
       'Me conta, o que você está precisando?'
     ],
     i18n: { en: {
-      title: 'IA da Vértice', subtitle: 'Chat de demonstração', footer: '', getStarted: 'Começar',
+      title: 'IA da Vértice', subtitle: 'Você no digital', footer: '', getStarted: 'Começar',
       inputPlaceholder: 'Escreva a sua pergunta', closeButtonTooltip: 'Fechar'
     } }
   });
